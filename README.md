@@ -1,5 +1,8 @@
 # Support Reply Reviewer
 
+**[Try the online demo](https://x-agent-wtzf.onrender.com/)**. It shows made-up replies and is view-only. The first visit can take
+about a minute, because the free server sleeps when nobody uses it.
+
 Reads customer complaints and support replies, puts them in a clean table, scores each reply and
 gives feedback. See [PLAN.md](PLAN.md) for how it works and what comes next.
 New here? Download [HOW_IT_WORKS.html](HOW_IT_WORKS.html) and open it in your browser for a simple picture guide.
