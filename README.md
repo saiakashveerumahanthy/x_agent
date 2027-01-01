@@ -4,6 +4,30 @@ Reads customer complaints and support replies, puts them in a clean table, score
 gives feedback. See [PLAN.md](PLAN.md) for how it works and what comes next.
 New here? Download [HOW_IT_WORKS.html](HOW_IT_WORKS.html) and open it in your browser for a simple picture guide.
 
+![The results page: a list of scored replies, with the score, reasons, highlighted proof and feedback for one reply](docs/results-page.png)
+
+*The messages and scores in this picture are made up. No real customer is shown.*
+
+## Test results
+
+One person scored replies by hand, and we compared those scores with the AI's (January 2027, `qwen/qwen3.8-27b`).
+
+| Test | Result |
+|---|---|
+| AI within 1 point of the person | 43 of 52 replies (83%) |
+| The same, on replies not used to improve the AI's instructions | 12 of 13 (92%) |
+| Average gap between the two scores | 0.65 points |
+| Two replies the person scored differently, put in the right order | about 70% (guessing gives 50%) |
+
+What to keep in mind:
+
+- This is a small test against one person's opinion. 4 more rated replies were left out, because that person
+  already knew the AI's score or had heard another opinion on them, or the wording was nearly the same as one they knew.
+- Most scores were 2, 3 or 4, so always answering 3 would also be within 1 point on 51 of 52. The order
+  test is the better sign of skill.
+- The AI is sometimes too kind: 8 of its 9 bigger misses were too high. Use it to find replies worth a look,
+  and let a person decide.
+
 ## Set up (PowerShell)
 
 You need Python 3.12 or newer.
