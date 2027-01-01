@@ -2,6 +2,7 @@
 
 Reads customer complaints and support replies, puts them in a clean table, scores each reply and
 gives feedback. See [PLAN.md](PLAN.md) for how it works and what comes next.
+New here? Download [HOW_IT_WORKS.html](HOW_IT_WORKS.html) and open it in your browser for a simple picture guide.
 
 ## Set up (PowerShell)
 

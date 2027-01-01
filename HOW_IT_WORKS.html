@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Reply Reviewer works</title>
+<meta name="claude:search" content="A one-page picture guide to Reply Reviewer, a tool that reads customer complaints and company replies and scores each reply with AI. It follows one made-up complaint through five steps, then shows the parts and how they connect. Blue and white, in everyday words. An explainer, architecture diagram and workflow diagram for beginners.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11151c);--ink:light-dark(#12161d,#eef1f5);--soft:light-dark(#555e6b,#a9b3c0);--panel:light-dark(#eef4fa,#1a2430);--line:light-dark(#b9c9d9,#3a4a5c);--field:light-dark(#0b4f8a,#0c3a63);--blue:light-dark(#0b4f8a,#84bdf0);--mark:light-dark(#ffe58a,#6b5410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.15;margin-bottom:.5rem}
+h3{font-size:1.3rem;line-height:1.2;color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(16px,5vw)}.in{max-width:1080px;margin:auto}
+.top{background:var(--field);color:#fff}.top .in,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px;align-items:center}
+.top p{margin-top:16px;font-size:1.1rem;color:#dcebf8;max-width:34rem}
+.chat{display:grid;gap:12px}.chat p{margin:0;padding:14px 18px;border-radius:16px;font-size:1.05rem;max-width:90%}
+.chat b{display:block;font-size:.85rem;font-weight:600}
+.chat .c{background:#fff;color:#12161d;border-bottom-left-radius:3px}.chat .r{background:#cfe4f6;color:#12161d;border-bottom-right-radius:3px;justify-self:end}
+.chat small{color:#dcebf8;font-size:.85rem}
+.soft{color:var(--soft)}
+.steps{margin-top:24px}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px 40px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.ex{background:var(--panel);border-radius:10px;padding:14px 18px}
+.bar{display:grid;grid-template-columns:8.5rem 1fr 1.2rem;gap:10px;align-items:center;font-size:.95rem}
+.bar i{height:10px;border-radius:5px;background:linear-gradient(var(--blue),var(--blue)) 0/var(--w) 100% no-repeat var(--line)}
+mark{background:var(--mark);color:inherit;padding:0 4px;border-radius:3px}
+.big{font-size:2.4rem;font-weight:700;line-height:1;color:var(--blue)}
+.parts{background:var(--panel)}svg{display:block;width:100%;height:auto;max-width:640px;margin:auto;color:var(--ink)}
+.names li{padding:9px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.steps li{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.8rem 1fr 1.2rem}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div><h1>AI that checks how well a company answers its customers</h1>
+  <p>Companies answer many complaints on X, and one supervisor can't read them all. Reply Reviewer reads each answer, gives it a score and suggests how to improve it.</p></div>
+  <div class="chat"><p class="c"><b>Customer</b>My parcel is 5 days late and nobody answers me!</p>
+  <p class="r"><b>Company</b>Sorry about that. Please send us a private message.</p><small>A made-up example. Follow it through the steps below.</small></div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2>What happens to each reply</h2>
+  <ol class="steps">
+    <li><div><h3>Collect</h3><p>The tool picks up the customer's message and the company's answer, and keeps them together.</p></div>
+      <p class="ex">1 complaint + 1 reply, saved as one row in a table</p></li>
+    <li><div><h3>Sort</h3><p>The first AI helper, the Reader, works out what the message is about.</p></div>
+      <p class="ex">Is it a complaint? <b>Yes</b><br>About: <b>delivery</b><br>Mood: <b>angry</b></p></li>
+    <li><div><h3>Score</h3><p>The second AI helper, the Reviewer, marks the reply from 1 to 5 on five points, like a teacher marking homework.</p></div>
+      <div class="ex"><div class="bar">Understanding<i style="--w:40%"></i>2</div><div class="bar">Helpfulness<i style="--w:60%"></i>3</div><div class="bar">Empathy<i style="--w:40%"></i>2</div><div class="bar">Clarity<i style="--w:80%"></i>4</div><div class="bar">Politeness<i style="--w:80%"></i>4</div></div></li>
+    <li><div><h3>Check</h3><p>The AI must quote the words it judged. The tool checks that those words are really in the reply. If they aren't, the AI tries again, and then a person checks it.</p></div>
+      <p class="ex">“Sorry about that. <mark>Please send us a private message.</mark>”<br>Found in the reply, so the score counts.</p></li>
+    <li><div><h3>Show</h3><p>The supervisor sees the score, the reason and a tip on one page, and can add their own score.</p></div>
+      <p class="ex"><span class="big">2.8</span> out of 5<br>Tip: mention the late parcel, and say when the customer will get an answer.</p></li>
+  </ol>
+</div></section>
+
+<section class="band parts"><div class="in">
+  <h2>The parts, and how they connect</h2>
+  <div class="two" style="margin-top:20px">
+  <figure><svg viewBox="0 0 640 570" role="img" aria-label="Posts from X go to the Collector, then the Table. The AI helpers score the text, the Proof check tests the scores, and the Results page shows them to the supervisor." font-family="Segoe UI,system-ui,sans-serif" font-size="21" text-anchor="middle" fill="currentColor">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <rect x="6" y="142" width="628" height="268" rx="16" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="24" y="396" text-anchor="start" font-size="18" fill="var(--blue)">On our laptop</text>
+    <g fill="var(--bg)" stroke="var(--blue)" stroke-width="2"><rect x="24" y="16" width="170" height="66" rx="10"/><rect x="446" y="16" width="170" height="66" rx="10"/><rect x="24" y="176" width="150" height="74" rx="10"/><rect x="245" y="176" width="150" height="74" rx="10"/><rect x="466" y="176" width="150" height="74" rx="10"/><rect x="330" y="312" width="170" height="66" rx="10"/></g>
+    <rect x="190" y="478" width="340" height="76" rx="10" fill="var(--field)"/>
+    <text x="109" y="56">Posts on X</text><text x="531" y="56">Supervisor</text><text x="99" y="220">Collector</text><text x="320" y="220">Table</text><text x="541" y="220">Results page</text><text x="415" y="352">Proof check</text>
+    <g fill="#fff"><text x="360" y="510" font-weight="600">Two AI helpers</text><text x="360" y="538" font-size="18">Reader and Reviewer</text></g>
+    <g stroke="currentColor" stroke-width="2.5" marker-end="url(#a)"><path d="M99 84V172"/><path d="M176 213H241"/><path d="M397 213H462"/><path d="M275 252V474"/><path d="M415 476V382"/><path d="M365 310V254"/></g>
+    <path d="M541 86V172" stroke="currentColor" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+    <g font-size="18"><text x="110" y="120" text-anchor="start">reads</text><text x="208" y="202">saves</text><text x="429" y="202">shows</text><text x="264" y="300" text-anchor="end">sends the text</text><text x="428" y="446" text-anchor="start">scores</text><text x="380" y="288" text-anchor="start">checked scores</text><text x="530" y="120" text-anchor="end">reads and rates</text></g>
+  </svg></figure>
+  <ul class="names">
+    <li><b>Collector</b> brings in posts, and stops at a spending limit.</li>
+    <li><b>Table</b> keeps every message, reply and score.</li>
+    <li><b>Two AI helpers</b> read and mark. They run on an online AI service called Groq.</li>
+    <li><b>Proof check</b> is ordinary code, not AI. It catches made-up quotes.</li>
+    <li><b>Results page</b> shows everything, with staff names and customers' order and phone numbers hidden.</li>
+    <li><b>Supervisor</b> makes the final decision.</li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="in two">
+  <div><h2>Can we trust the scores?</h2><p>As a guide, yes. As the only judge, no. The AI is sometimes too kind, so it shows a supervisor what to look at first.</p></div>
+  <p><span class="big">43 of 52</span><br>replies where the AI was within 1 point of one person's own score. When that person scored two replies differently, the AI put them in the right order about 70% of the time. Guessing would get 50%.</p>
+</div></footer>
+</body>
+</html>
