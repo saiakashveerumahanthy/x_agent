@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How Reply Reviewer works</title>
-<meta name="claude:search" content="A one-page picture guide to Reply Reviewer, a tool that reads customer complaints and company replies and scores each reply with AI. It follows one made-up complaint through five steps, then shows the parts and how they connect. Blue and white, in everyday words. An explainer, architecture diagram and workflow diagram for beginners.">
+<meta name="claude:search" content="A one-page picture guide to Reply Reviewer, a tool that reads customer complaints and company replies and scores each reply with AI. It follows one made-up complaint through five steps done by the tool and three done by people, then shows the parts and how they connect. Blue and white, in everyday words. An explainer, architecture diagram and workflow diagram for beginners.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11151c);--ink:light-dark(#12161d,#eef1f5);--soft:light-dark(#555e6b,#a9b3c0);--panel:light-dark(#eef4fa,#1a2430);--line:light-dark(#b9c9d9,#3a4a5c);--field:light-dark(#0b4f8a,#0c3a63);--blue:light-dark(#0b4f8a,#84bdf0);--mark:light-dark(#ffe58a,#6b5410)}
@@ -43,7 +43,7 @@ mark{background:var(--mark);color:inherit;padding:0 4px;border-radius:3px}
 </div></header>
 
 <section class="band"><div class="in">
-  <h2>What happens to each reply</h2>
+  <h2>What the tool does with each reply</h2>
   <ol class="steps">
     <li><div><h3>Collect</h3><p>The tool picks up the customer's message and the company's answer, and keeps them together.</p></div>
       <p class="ex">1 complaint + 1 reply, saved as one row in a table</p></li>
@@ -55,6 +55,16 @@ mark{background:var(--mark);color:inherit;padding:0 4px;border-radius:3px}
       <p class="ex">“Sorry about that. <mark>Please send us a private message.</mark>”<br>Found in the reply, so the score counts.</p></li>
     <li><div><h3>Show</h3><p>The supervisor sees the score, the reason and a tip on one page, and can add their own score.</p></div>
       <p class="ex"><span class="big">2.8</span> out of 5<br>Tip: mention the late parcel, and say when the customer will get an answer.</p></li>
+  </ol>
+  <h2 style="margin-top:40px">What people do next</h2>
+  <p class="soft">The tool never sends anything to customers. A person always decides.</p>
+  <ol class="steps">
+    <li><div><h3>Decide</h3><p>The tool also suggests a better reply. The supervisor checks it and fixes any mistakes, because the AI doesn't know the real order.</p></div>
+      <p class="ex">“I'm sorry your parcel is 5 days late. Please message us your postcode and we'll check with the driver.”</p></li>
+    <li><div><h3>Act</h3><p>The team sends the follow-up to the customer, and the supervisor shows the staff member how to improve.</p></div>
+      <p class="ex">Customer: gets a real answer<br>Staff member: learns to mention the problem</p></li>
+    <li><div><h3>Repeat</h3><p>New replies go through the same steps, so the supervisor can see if the scores go up.</p></div>
+      <p class="ex">Is this person's average better than before?</p></li>
   </ol>
 </div></section>
 
