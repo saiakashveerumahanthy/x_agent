@@ -1,4 +1,4 @@
-"""The page and the few calls it makes. It is only meant to be opened on this computer."""
+"""The page and the few calls it makes. It only opens on this computer, except in the view-only demo."""
 
 from pathlib import Path
 
@@ -10,7 +10,7 @@ from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from support_qa import config, report
+from support_qa import config, demo, report
 from support_qa.store import Store
 
 PAGE = Path(__file__).parent / "page"
@@ -26,6 +26,8 @@ class FreshFiles(StaticFiles):
 
 
 def _table():
+    if config.DEMO:  # never open the real table here, because anyone may be looking
+        return report.hide_private(demo.table())
     store = Store(config.DB_PATH)
     try:
         table = store.table()
@@ -39,7 +41,7 @@ def home(request: Request) -> Response:
 
 
 def data(request: Request) -> Response:
-    return JSONResponse(report.build(_table(), request.query_params.get("company", "")))
+    return JSONResponse(report.build(_table(), request.query_params.get("company", "")) | {"demo": config.DEMO})
 
 
 def export(request: Request) -> Response:
@@ -50,6 +52,8 @@ def export(request: Request) -> Response:
 
 
 async def _change(request: Request, action) -> Response:
+    if config.DEMO:
+        return JSONResponse({"error": "The demo is view-only"}, 403)
     # Other websites cannot send this content type here without permission, so they cannot change your data.
     if request.headers.get("content-type", "").split(";")[0] != "application/json":
         return JSONResponse({"error": "Send JSON"}, 415)
@@ -82,4 +86,4 @@ app = Starlette(
     routes=[Route("/", home), Route("/api/data", data), Route("/reviews.csv", export),
             Route("/api/rate", rate, methods=["POST"]), Route("/api/checked", checked, methods=["POST"]),
             Mount("/page", FreshFiles(directory=PAGE))],
-    middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])])
+    middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=["*"] if config.DEMO else ["127.0.0.1", "localhost"])])

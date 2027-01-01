@@ -54,6 +54,13 @@ class Store:
         rows = self.db.execute("select id from replies where company=? and id like 'x-%'", (company,))
         return max((row[0][2:] for row in rows), key=int, default=None)
 
+    def clear_x(self) -> int:
+        """Delete every live X post with its scores and ratings, and leave no trace in the file."""
+        with self.db:
+            gone = self.db.execute("delete from replies where id like 'x-%'").rowcount
+        self.db.execute("vacuum")
+        return gone
+
     def _exchanges(self, where: str, limit: int, *values) -> list[Exchange]:
         rows = self.db.execute(f"select * from replies where {where} and attempts < {MAX_ATTEMPTS} "
                                "order by attempts, rowid limit ?", (*values, limit))

@@ -54,6 +54,24 @@ def fetch_x(store: Store, company: str, count: int, max_cost: float, yes: bool) 
     return 0
 
 
+def clear_x(store: Store, yes: bool) -> int:
+    live = store.db.execute("select count(*), count(human_score) from replies where id like 'x-%'").fetchone()
+    if not live[0]:
+        print("There are no live X replies in the table.")
+        return 0
+    print(f"This deletes {live[0]} live X replies with their scores, and {live[1]} of your ratings. It cannot be undone.")
+    if not yes:
+        try:
+            answer = input("Type yes to delete them: ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() not in ("y", "yes"):
+            print("Nothing was deleted.")
+            return 1
+    print(f"Deleted {store.clear_x()} live X replies. Other replies were kept. Copies of the table that you made are not changed.")
+    return 0
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(prog="support_qa")
@@ -67,6 +85,8 @@ def main() -> int:
     live.add_argument("--count", type=positive, default=50)
     live.add_argument("--max-cost", type=dollars, default=1.0, help="never spend more than this many dollars in one run")
     live.add_argument("--yes", action="store_true", help="do not ask before spending")
+    clear = commands.add_parser("clear-x", help="delete all live X replies from the table")
+    clear.add_argument("--yes", action="store_true", help="do not ask before deleting")
     review = commands.add_parser("review", help="run the AI agents on waiting replies")
     review.add_argument("--limit", type=positive, default=50)
     review.add_argument("--again", action="store_true",
@@ -88,6 +108,8 @@ def main() -> int:
     try:
         if args.command == "fetch-x":
             return fetch_x(store, args.company, args.count, args.max_cost, args.yes)
+        if args.command == "clear-x":
+            return clear_x(store, args.yes)
         if args.command == "fetch":
             try:
                 rows = source.fetch(args.count, args.company, args.seed)

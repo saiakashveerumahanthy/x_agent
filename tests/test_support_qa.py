@@ -378,6 +378,44 @@ def test_web_hides_customer_numbers_but_not_help_lines(web):
     assert "222-2222222-2222222" in store.table()["customer_text"][0]
 
 
+def test_demo_shows_only_made_up_replies_and_cannot_be_changed(web, monkeypatch):
+    from support_qa import config
+    client, store = web
+    store.add([exchange("real-1", customer="A real person")])
+    store.save_review(Review(**make_review("real-1")), [], "test")
+    assert client.get("/api/data").json()["demo"] is False
+    monkeypatch.setattr(config, "DEMO", True)
+    data = client.get("/api/data").json()
+    assert data["demo"] and data["companies"] == ["ExampleShop"] and data["counts"]["scored"] == 10
+    assert "real person" not in client.get("/api/data").text + client.get("/reviews.csv").text
+    for path, body in (("/api/rate", {"id": "real-1", "score": 1}), ("/api/rate", {"id": "demo-1", "score": 1}), ("/api/checked", {"id": "real-1"})):
+        assert client.post(path, json=body).status_code == 403
+    assert store.table()["human_score"].isna().all()
+
+
+def test_demo_replies_pass_the_same_proof_check_as_real_ones():
+    from support_qa import demo
+    for row in demo.table().to_dict("records"):
+        proof = json.loads(row["proof"])
+        review = Review(id=row["id"], feedback="x", better_reply="x", **{n: proof[n] | {"score": row[n]} for n in WEIGHTS})
+        assert agents.problems(review, row["reply_text"]) == [], row["id"]
+
+
+def test_clear_x_removes_only_live_replies(monkeypatch, capsys):
+    from support_qa import __main__ as cli
+    store = Store(":memory:")
+    store.add([exchange("x-1"), exchange("x-2"), exchange("a-1")])
+    store.save_review(Review(**make_review("x-1")), [], "test")
+    store.save_human("x-1", 3)
+    monkeypatch.setattr("builtins.input", lambda _: "no")
+    assert cli.clear_x(store, False) == 1 and len(store.table()) == 3
+    monkeypatch.setattr("builtins.input", lambda _: "yes")
+    assert cli.clear_x(store, False) == 0 and store.table()["id"].tolist() == ["a-1"]
+    assert cli.clear_x(store, False) == 0
+    shown = capsys.readouterr().out
+    assert "2 live X replies" in shown and "1 of your ratings" in shown and "no live X replies" in shown
+
+
 def test_coaching_advice_needs_enough_replies_and_a_clear_gap():
     import pandas as pd
 

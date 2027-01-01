@@ -26,7 +26,7 @@
   const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
   const plural = (count, word) => `${count} ${count === 1 ? word : word.endsWith("y") ? word.slice(0, -1) + "ies" : word + "s"}`;
   const say = (text) => { $("said").textContent = text; };
-  const page = () => (["people", "rate"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "replies");
+  const page = () => ((state.data?.demo ? ["people"] : ["people", "rate"]).includes(location.hash.slice(1)) ? location.hash.slice(1) : "replies");
 
   // A failed save stays on screen until a save works; reloading the data must not hide it.
   const problems = { load: "", save: "" };
@@ -47,7 +47,7 @@
       state.data = fresh;
       problem("load", "");
       if (!same) draw();
-    } catch { problem("load", "The page lost its connection. Start it again with: python -m support_qa open"); }
+    } catch { problem("load", state.data?.demo ? "The page lost its connection. It will try again by itself." : "The page lost its connection. Start it again with: python -m support_qa open"); }
   }
 
   async function send(path, body) {
@@ -196,7 +196,8 @@
     const next = () => { state.rating = null; state.saved = null; state.showAI = false; draw(); scrollTo(0, 0); $("view").focus(); };
     const head = [h("h1", {}, "What would you score this reply?"),
       h("p", { class: "soft" }, "Pick a number and it is saved straight away. The AI's score stays hidden until you ask for it."),
-      h("p", { style: "margin:0" }, `${rated} of ${data.rating_goal} rated`), h("div", { class: "progress" }, h("i", { width: `${Math.min(100, rated / data.rating_goal * 100)}%` }))];
+      h("p", { style: "margin:0" }, `${rated} rated, ${waiting.length ? `${waiting.length} still waiting for you` : "none waiting"}.${rated < data.rating_goal ? ` Rate ${data.rating_goal} to see how well the AI agrees with you.` : ""}`),
+      h("div", { class: "progress" }, h("i", { width: `${rated / Math.max(1, rated + waiting.length) * 100}%` }))];
     const body = !reply ? h("p", { class: "empty" }, "Nothing is waiting for your rating.") : [conversation(reply),
       state.saved !== null ? saved(reply, next)
         : [h("fieldset", {}, h("legend", {}, `Think about: ${Object.entries(data.weights).map(([n, w]) => `${n} ${Math.round(w * 100)}%`).join(", ")}`),
@@ -235,7 +236,10 @@
     const open = new Set([...document.querySelectorAll("details[open]")].map((d) => d.dataset.keep));
     const name = page();
     document.querySelectorAll("nav a").forEach((a) => (a.hash === `#${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-    $("rated").textContent = `${data.counts.rated}/${data.rating_goal}`;
+    const unrated = data.counts.scored - data.counts.rated;
+    $("rated").textContent = unrated ? `${unrated} waiting` : "";
+    $("demo").hidden = !data.demo;
+    $("rate-link").hidden = data.demo;
     if ($("company").options.length !== data.companies.length + 1) {
       $("company").replaceChildren(new Option("All companies", ""), ...data.companies.map((c) => new Option(c, c)));
       $("company").value = state.company;

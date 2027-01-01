@@ -32,6 +32,7 @@ nav a { color: var(--ink); text-decoration: none; padding: .625rem .75rem; borde
 nav a[aria-current] { border-color: var(--blue); font-weight: 600; }
 #rated { color: var(--soft); font-weight: 400; font-variant-numeric: tabular-nums; }
 #notice { background: var(--low); color: var(--bg); padding: .75rem max(16px, 2.5vw); text-align: center; }
+#demo { background: var(--mark); color: var(--ink); padding: .625rem max(16px, 2.5vw); text-align: center; }
 main:focus { outline: 0; }
 .empty { padding: 4rem 1rem; text-align: center; color: var(--soft); }
 .empty h2 { color: var(--ink); margin-bottom: .5rem; }

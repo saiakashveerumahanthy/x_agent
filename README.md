@@ -47,6 +47,7 @@ python -m support_qa fetch-x --company AppleSupport --count 50   # live X, paid
 python -m support_qa review --limit 20               # run the AI agents
 python -m support_qa review --again                  # re-score hand-rated replies after changing the instructions
 python -m support_qa open                            # open the results page
+python -m support_qa clear-x                         # delete all live X replies, with their scores and ratings
 python -m pytest -q                                  # run the tests
 ```
 
@@ -65,7 +66,16 @@ Earlier messages of each conversation are bought too, inside the same limit; the
 conversations are still incomplete.
 
 X's rules say stored posts must be removed when they are deleted on X. This tool does not do that yet, so
-use live posts for short tests only.
+use live posts for short tests only. Run `clear-x` when the test is over.
+
+### Public demo
+
+Set `DEMO=1` to show 10 made-up replies that nobody can change. The demo never opens your table and needs no
+keys, so it is safe to put online. Do not put the normal page online: it has no login. On a host such as Render:
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `python -m uvicorn support_qa.web:app --host 0.0.0.0 --port $PORT`
+- Settings: `DEMO` = `1` and `PYTHON_VERSION` = `3.12.10`
 
 The page and the CSV show support staff as "Agent 1", "Agent 2", and customers' order and phone numbers as
 "[number]". Set `SHOW_NAMES=1` in `.env` and restart the page to see both. The saved table always keeps them.
